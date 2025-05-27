@@ -48,4 +48,23 @@ public class Graph {
       System.out.println(country + " -> " + adjNodes.get(country));
     }
   }
+
+  public String getNeighbour(String userInput) {
+
+    for (String country : adjNodes.keySet()) {
+      if (userInput.contains(country)) {
+        return adjNodes.get(country).toString();
+      }
+    }
+    return "";
+  }
+
+  public boolean countryExist(String userInput) {
+    for (String country : adjNodes.keySet()) {
+      if (userInput.equals(country)) {
+        return true;
+      }
+    }
+    return false;
+  }
 }
