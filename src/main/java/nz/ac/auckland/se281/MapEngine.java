@@ -7,7 +7,11 @@ import java.util.List;
 public class MapEngine {
   private ArrayList<Country> countryLists = new ArrayList<Country>();
   private String userInput;
-  private Graph<String> graph = new Graph<String>();
+  private Graph graph = new Graph();
+  private String countryName;
+  private String continent;
+  private String fuel;
+  private String neighbours;
 
   public MapEngine() {
     // add other code here if you want
@@ -22,9 +26,9 @@ public class MapEngine {
 
     for (String country : countries) {
       String countryList[] = country.split(",");
-      Country countryAdd = new Country(countryList[0], countryList[1], countryList[2]);
+      // Country countryAdd = new Country(countryList[0], countryList[1], countryList[2]);
       graph.addNode(countryList[0].trim());
-      countryLists.add(countryAdd);
+      // countryLists.add(countryAdd);
     }
     for (Country c : countryLists) {
       System.out.println(c);
@@ -48,10 +52,27 @@ public class MapEngine {
     String userInputEdited = Utils.capitalizeFirstLetterOfEachWord(userInput);
     boolean countryDoesExist = graph.countryExist(userInputEdited);
 
+    List<String> country = Utils.readCountries();
+    List<String> adjacent = Utils.readAdjacencies();
+
     if (countryDoesExist) {
-      MessageCli.COUNTRY_INFO.printMessage(userInputEdited);
-    } else {
-      MessageCli.INVALID_COUNTRY.printMessage();
+      for (String count : country) {
+        String countryList[] = count.split(",");
+        if (countryList[0].contains(userInputEdited)) {
+          // String countryList[] = count.split(",");
+          countryName = countryList[0];
+          continent = countryList[1];
+          fuel = countryList[2];
+        }
+      }
+      for (String adj : adjacent) {
+        String[] adjCountries = adj.split(",");
+        if (adjCountries[0].contains(userInputEdited)) {
+          neighbours = graph.getNeighbour(userInputEdited);
+        }
+      }
+      Country countryAdd = new Country(countryName, continent, fuel, neighbours);
+      System.out.println(countryAdd.toString());
     }
   }
 
