@@ -42,4 +42,10 @@ public class Graph {
     }
     return country.toString();
   }
+
+  public void printGraph() {
+    for (String country : adjNodes.keySet()) {
+      System.out.println(country + " -> " + adjNodes.get(country));
+    }
+  }
 }
