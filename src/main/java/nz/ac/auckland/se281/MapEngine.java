@@ -5,9 +5,9 @@ import java.util.List;
 
 /** This class is the main entry point. */
 public class MapEngine {
-  private ArrayList<String> countryLists = new ArrayList<String>();
+  private ArrayList<Country> countryLists = new ArrayList<Country>();
   private String userInput;
-  private Graph graph = new Graph();
+  private Graph<String> graph = new Graph<String>();
 
   public MapEngine() {
     // add other code here if you want
@@ -22,7 +22,12 @@ public class MapEngine {
 
     for (String country : countries) {
       String countryList[] = country.split(",");
+      Country countryAdd = new Country(countryList[0], countryList[1], countryList[2]);
       graph.addNode(countryList[0].trim());
+      countryLists.add(countryAdd);
+    }
+    for (Country c : countryLists) {
+      System.out.println(c);
     }
 
     for (String adj : adjacencies) {
@@ -40,6 +45,14 @@ public class MapEngine {
   public void showInfoCountry() {
     MessageCli.INSERT_COUNTRY.printMessage();
     userInput = Utils.scanner.nextLine();
+    String userInputEdited = Utils.capitalizeFirstLetterOfEachWord(userInput);
+    boolean countryDoesExist = graph.countryExist(userInputEdited);
+
+    if (countryDoesExist) {
+      MessageCli.COUNTRY_INFO.printMessage(userInputEdited);
+    } else {
+      MessageCli.INVALID_COUNTRY.printMessage();
+    }
   }
 
   /** this method is invoked when the user run the command route. */
