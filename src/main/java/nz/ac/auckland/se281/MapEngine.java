@@ -27,14 +27,13 @@ public class MapEngine {
 
     for (String adj : adjacencies) {
       String[] adjCountries = adj.split(",");
-      for (int i = 0; i < adjCountries.length; i++) {
-        for (int j = i + 1; j < adjCountries.length; j++) {
-          String node1 = adjCountries[i];
-          String node2 = adjCountries[j];
-          graph.addEdge(node1, node2);
-        }
+      String node1 = adjCountries[0];
+      for (int i = 1; i < adjCountries.length; i++) {
+        String node2 = adjCountries[i];
+        graph.addEdge(node1, node2);
       }
     }
+    graph.printGraph();
   }
 
   /** this method is invoked when the user run the command info-country. */
