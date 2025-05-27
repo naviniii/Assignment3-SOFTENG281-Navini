@@ -26,12 +26,7 @@ public class MapEngine {
 
     for (String country : countries) {
       String countryList[] = country.split(",");
-      // Country countryAdd = new Country(countryList[0], countryList[1], countryList[2]);
       graph.addNode(countryList[0].trim());
-      // countryLists.add(countryAdd);
-    }
-    for (Country c : countryLists) {
-      System.out.println(c);
     }
 
     for (String adj : adjacencies) {
@@ -42,7 +37,6 @@ public class MapEngine {
         graph.addEdge(node1, node2);
       }
     }
-    graph.printGraph();
   }
 
   /** this method is invoked when the user run the command info-country. */
@@ -54,6 +48,7 @@ public class MapEngine {
     try {
       boolean countryDoesExist = graph.countryExist(userInputEdited);
       if (!countryDoesExist) {
+        // if the country doesn't exist, throw a new exception.
         throw new CountryNotExistException("Country does not exist");
       }
 
@@ -61,6 +56,7 @@ public class MapEngine {
       List<String> adjacent = Utils.readAdjacencies();
 
       for (String count : country) {
+        // getting the information on the country, like fuel and continent.
         String countryList[] = count.split(",");
         if (countryList[0].contains(userInputEdited)) {
           countryName = countryList[0];
@@ -69,11 +65,13 @@ public class MapEngine {
         }
       }
       for (String adj : adjacent) {
+        // getting the neighbours of the country
         String[] adjCountries = adj.split(",");
         if (adjCountries[0].contains(userInputEdited)) {
           neighbours = graph.getNeighbour(userInputEdited);
         }
       }
+      // adding into the country class to make it easier to print the message
       Country countryAdd = new Country(countryName, continent, fuel, neighbours);
       System.out.println(countryAdd.toString());
     } catch (CountryNotExistException e) {
