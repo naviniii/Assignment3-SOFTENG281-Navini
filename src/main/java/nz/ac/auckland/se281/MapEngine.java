@@ -20,12 +20,13 @@ public class MapEngine {
 
   /** invoked one time only when constructing the MapEngine class. */
   private void loadMap() {
+    // this method will load the map, and assign all the nodes and edges.
 
     List<String> countries = Utils.readCountries();
     List<String> adjacencies = Utils.readAdjacencies();
 
     for (String country : countries) {
-      String countryList[] = country.split(",");
+      String[] countryList = country.split(",");
       graph.addNode(countryList[0].trim());
     }
 
@@ -57,7 +58,7 @@ public class MapEngine {
 
       for (String count : country) {
         // getting the information on the country, like fuel and continent.
-        String countryList[] = count.split(",");
+        String[] countryList = count.split(",");
         if (countryList[0].contains(userInputEdited)) {
           countryName = countryList[0];
           continent = countryList[1];

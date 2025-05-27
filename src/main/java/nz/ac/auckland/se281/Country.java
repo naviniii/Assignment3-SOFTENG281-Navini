@@ -1,10 +1,10 @@
 package nz.ac.auckland.se281;
 
 public class Country {
-  String countryName;
-  String continent;
-  String fuel;
-  String neighbours;
+  private String countryName;
+  private String continent;
+  private String fuel;
+  private String neighbours;
 
   public Country(String countryName, String continent, String fuel, String neighbours) {
     this.countryName = countryName;
