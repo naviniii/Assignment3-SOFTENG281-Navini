@@ -4,11 +4,13 @@ public class Country {
   String countryName;
   String continent;
   String fuel;
+  String neighbours;
 
-  public Country(String countryName, String continent, String fuel) {
+  public Country(String countryName, String continent, String fuel, String neighbours) {
     this.countryName = countryName;
     this.continent = continent;
     this.fuel = fuel;
+    this.neighbours = neighbours;
   }
 
   public String getName() {
@@ -25,6 +27,6 @@ public class Country {
 
   @Override
   public String toString() {
-    return MessageCli.COUNTRY_INFO.getMessage(countryName, continent, fuel);
+    return MessageCli.COUNTRY_INFO.getMessage(countryName, continent, fuel, neighbours);
   }
 }
