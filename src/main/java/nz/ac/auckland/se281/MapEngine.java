@@ -50,16 +50,19 @@ public class MapEngine {
     MessageCli.INSERT_COUNTRY.printMessage();
     userInput = Utils.scanner.nextLine();
     String userInputEdited = Utils.capitalizeFirstLetterOfEachWord(userInput);
-    boolean countryDoesExist = graph.countryExist(userInputEdited);
 
-    List<String> country = Utils.readCountries();
-    List<String> adjacent = Utils.readAdjacencies();
+    try {
+      boolean countryDoesExist = graph.countryExist(userInputEdited);
+      if (!countryDoesExist) {
+        throw new CountryNotExistException("Country does not exist");
+      }
 
-    if (countryDoesExist) {
+      List<String> country = Utils.readCountries();
+      List<String> adjacent = Utils.readAdjacencies();
+
       for (String count : country) {
         String countryList[] = count.split(",");
         if (countryList[0].contains(userInputEdited)) {
-          // String countryList[] = count.split(",");
           countryName = countryList[0];
           continent = countryList[1];
           fuel = countryList[2];
@@ -73,6 +76,9 @@ public class MapEngine {
       }
       Country countryAdd = new Country(countryName, continent, fuel, neighbours);
       System.out.println(countryAdd.toString());
+    } catch (CountryNotExistException e) {
+      MessageCli.INVALID_COUNTRY.printMessage(userInputEdited);
+      showInfoCountry();
     }
   }
 
