@@ -15,8 +15,8 @@ public class MapEngine {
   private String sourceCountryEdited;
   private String destinationCountryEdited;
   private String neighbours;
-  private boolean sourceExist;
-  private boolean destinationExist;
+  private boolean sourceExist = false;
+  private boolean destinationExist = false;
 
   public MapEngine() {
     // add other code here if you want
@@ -88,19 +88,32 @@ public class MapEngine {
 
   /** this method is invoked when the user run the command route. */
   public void showRoute() {
-    MessageCli.INSERT_SOURCE.printMessage();
+    sourceExist = true;
     checkExist();
+    sourceExist = false;
     sourceCountryEdited = checkerEdited;
-    MessageCli.INSERT_DESTINATION.printMessage();
+    destinationExist = true;
     checkExist();
+    destinationExist = false;
     destinationCountryEdited = checkerEdited;
 
     if (sourceCountryEdited.equals(destinationCountryEdited)) {
       MessageCli.NO_CROSSBORDER_TRAVEL.printMessage();
+    } else {
+      MessageCli.ROUTE_INFO.printMessage();
+      MessageCli.CONTINENT_INFO.printMessage();
+      MessageCli.FUEL_INFO.printMessage();
+      MessageCli.FUEL_CONTINENT_INFO.printMessage();
     }
   }
 
   public void checkExist() {
+    if (sourceExist) {
+      MessageCli.INSERT_SOURCE.printMessage();
+    }
+    if (destinationExist) {
+      MessageCli.INSERT_DESTINATION.printMessage();
+    }
     String checker = Utils.scanner.nextLine();
     checkerEdited = Utils.capitalizeFirstLetterOfEachWord(checker);
     try {
