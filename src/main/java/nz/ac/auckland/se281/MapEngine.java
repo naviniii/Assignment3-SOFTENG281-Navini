@@ -11,7 +11,12 @@ public class MapEngine {
   private String countryName;
   private String continent;
   private String fuel;
+  private String checkerEdited;
+  private String sourceCountryEdited;
+  private String destinationCountryEdited;
   private String neighbours;
+  private boolean sourceExist;
+  private boolean destinationExist;
 
   public MapEngine() {
     // add other code here if you want
@@ -82,5 +87,29 @@ public class MapEngine {
   }
 
   /** this method is invoked when the user run the command route. */
-  public void showRoute() {}
+  public void showRoute() {
+    MessageCli.INSERT_SOURCE.printMessage();
+    checkExist();
+    sourceCountryEdited = checkerEdited;
+    MessageCli.INSERT_DESTINATION.printMessage();
+    checkExist();
+    destinationCountryEdited = checkerEdited;
+
+    if (sourceCountryEdited.equals(destinationCountryEdited)) {
+      MessageCli.NO_CROSSBORDER_TRAVEL.printMessage();
+    }
+  }
+
+  public void checkExist() {
+    String checker = Utils.scanner.nextLine();
+    checkerEdited = Utils.capitalizeFirstLetterOfEachWord(checker);
+    try {
+      if (!graph.countryExist(checker)) {
+        throw new CountryNotExistException(checker);
+      }
+    } catch (CountryNotExistException e) {
+      MessageCli.INVALID_COUNTRY.printMessage(checker);
+      checkExist();
+    }
+  }
 }
