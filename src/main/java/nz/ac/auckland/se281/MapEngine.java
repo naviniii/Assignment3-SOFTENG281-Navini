@@ -100,7 +100,9 @@ public class MapEngine {
     if (sourceCountryEdited.equals(destinationCountryEdited)) {
       MessageCli.NO_CROSSBORDER_TRAVEL.printMessage();
     } else {
-      MessageCli.ROUTE_INFO.printMessage();
+      List<String> routeList = graph.getPathBFS(sourceCountryEdited, destinationCountryEdited);
+      System.out.println(routeList);
+      // MessageCli.ROUTE_INFO.printMessage(routeList);
       MessageCli.CONTINENT_INFO.printMessage();
       MessageCli.FUEL_INFO.printMessage();
       MessageCli.FUEL_CONTINENT_INFO.printMessage();
@@ -117,7 +119,7 @@ public class MapEngine {
     String checker = Utils.scanner.nextLine();
     checkerEdited = Utils.capitalizeFirstLetterOfEachWord(checker);
     try {
-      if (!graph.countryExist(checker)) {
+      if (!graph.countryExist(checkerEdited)) {
         throw new CountryNotExistException(checker);
       }
     } catch (CountryNotExistException e) {
