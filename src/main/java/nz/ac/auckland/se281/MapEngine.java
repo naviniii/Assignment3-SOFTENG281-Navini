@@ -101,8 +101,8 @@ public class MapEngine {
       MessageCli.NO_CROSSBORDER_TRAVEL.printMessage();
     } else {
       List<String> routeList = graph.getPathBFS(sourceCountryEdited, destinationCountryEdited);
-      System.out.println(routeList);
-      // MessageCli.ROUTE_INFO.printMessage(routeList);
+      // System.out.println(routeList.toString());
+      MessageCli.ROUTE_INFO.printMessage(routeList.toString());
       MessageCli.CONTINENT_INFO.printMessage();
       MessageCli.FUEL_INFO.printMessage();
       MessageCli.FUEL_CONTINENT_INFO.printMessage();
