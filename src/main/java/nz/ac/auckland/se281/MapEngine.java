@@ -173,7 +173,7 @@ public class MapEngine {
 
       continentsOrder.add(sb.toString());
     }
-    int max = 0;
+    int max = -1;
     for (String continent : continentCountry) {
       if (fuelPerContinent.get(continent) > max) {
         max = fuelPerContinent.get(continent);
