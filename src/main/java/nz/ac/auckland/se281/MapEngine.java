@@ -109,10 +109,9 @@ public class MapEngine {
       routeList = graph.getPathBFS(sourceCountryEdited, destinationCountryEdited);
       MessageCli.ROUTE_INFO.printMessage(routeList.toString());
 
-      MessageCli.CONTINENT_INFO.printMessage();
-
-      MessageCli.FUEL_CONTINENT_INFO.printMessage();
       continentInfo();
+      MessageCli.FUEL_CONTINENT_INFO.printMessage();
+      MessageCli.CONTINENT_INFO.printMessage(continentsOrder.toString());
       MessageCli.FUEL_INFO.printMessage(Integer.toString(fuelCost));
     }
   }
@@ -169,7 +168,7 @@ public class MapEngine {
       continentCountry.add(cont);
     }
     for (String continent : continentCountry) {
-      continentsOrder.add(continent);
+      continentsOrder.add(continent + " (" + fuelPerContinent.get(continent) + ")");
     }
     System.out.println(continentsOrder);
   }
