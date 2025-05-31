@@ -1,11 +1,13 @@
 package nz.ac.auckland.se281;
 
-import java.util.ArrayList;
+import java.util.HashSet;
+// import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 /** This class is the main entry point. */
 public class MapEngine {
-  private ArrayList<Country> countryLists = new ArrayList<Country>();
+  // private ArrayList<Country> countryLists = new ArrayList<Country>();
   private String userInput;
   private Graph graph = new Graph();
   private String countryName;
@@ -17,6 +19,8 @@ public class MapEngine {
   private String neighbours;
   private boolean sourceExist = false;
   private boolean destinationExist = false;
+  private List<String> routeList;
+  private Integer fuelCost = 0;
 
   public MapEngine() {
     // add other code here if you want
@@ -100,13 +104,15 @@ public class MapEngine {
     if (sourceCountryEdited.equals(destinationCountryEdited)) {
       MessageCli.NO_CROSSBORDER_TRAVEL.printMessage();
     } else {
-      List<String> routeList = graph.getPathBFS(sourceCountryEdited, destinationCountryEdited);
+      routeList = graph.getPathBFS(sourceCountryEdited, destinationCountryEdited);
       MessageCli.ROUTE_INFO.printMessage(routeList.toString());
 
       MessageCli.CONTINENT_INFO.printMessage();
-      MessageCli.FUEL_INFO.printMessage();
+
       MessageCli.FUEL_CONTINENT_INFO.printMessage();
     }
+    continentInfo();
+    MessageCli.FUEL_INFO.printMessage(Integer.toString(fuelCost));
   }
 
   public void checkExist() {
@@ -125,6 +131,27 @@ public class MapEngine {
     } catch (CountryNotExistException e) {
       MessageCli.INVALID_COUNTRY.printMessage(checkerEdited);
       checkExist();
+    }
+  }
+
+  public void continentInfo() {
+    Set<String> continentCountry = new HashSet();
+    List<String> countries = Utils.readCountries();
+
+    for (String route : routeList) {
+      continentCountry.add(route);
+    }
+    continentCountry.remove(sourceCountryEdited);
+    continentCountry.remove(destinationCountryEdited);
+
+    for (String continent : continentCountry) {
+      for (String count : countries) {
+        String[] countryList = count.split(",");
+        if (countryList[0].equals(continent)) {
+          continent = countryList[1];
+          fuelCost = fuelCost + Integer.valueOf(countryList[2]);
+        }
+      }
     }
   }
 }
