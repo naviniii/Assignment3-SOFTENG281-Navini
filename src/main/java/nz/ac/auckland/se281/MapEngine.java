@@ -1,8 +1,10 @@
 package nz.ac.auckland.se281;
 
+import java.util.HashMap;
 import java.util.HashSet;
 // import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /** This class is the main entry point. */
@@ -110,9 +112,9 @@ public class MapEngine {
       MessageCli.CONTINENT_INFO.printMessage();
 
       MessageCli.FUEL_CONTINENT_INFO.printMessage();
+      continentInfo();
+      MessageCli.FUEL_INFO.printMessage(Integer.toString(fuelCost));
     }
-    continentInfo();
-    MessageCli.FUEL_INFO.printMessage(Integer.toString(fuelCost));
   }
 
   public void checkExist() {
@@ -137,21 +139,33 @@ public class MapEngine {
   public void continentInfo() {
     Set<String> continentCountry = new HashSet();
     List<String> countries = Utils.readCountries();
+    Map<String, Integer> fuelPerContinent = new HashMap();
+    Map<String, String> continentMap = new HashMap<>();
+    Map<String, Integer> fuelMap = new HashMap<>();
 
     for (String route : routeList) {
       continentCountry.add(route);
     }
-    continentCountry.remove(sourceCountryEdited);
-    continentCountry.remove(destinationCountryEdited);
 
-    for (String continent : continentCountry) {
+    for (String continent : routeList) {
       for (String count : countries) {
         String[] countryList = count.split(",");
-        if (countryList[0].equals(continent)) {
-          continent = countryList[1];
+
+        if (countryList[0].equals(routeList.get(0))
+            || countryList[0].equals(routeList.get(routeList.size() - 1))) {
+          continentMap.put(countryList[0], countryList[1]);
+          fuelMap.put(countryList[0], 0);
+        } else if (continent.equals(countryList[0])) {
           fuelCost = fuelCost + Integer.valueOf(countryList[2]);
+          continentMap.put(countryList[0], countryList[1]);
+          fuelMap.put(countryList[0], Integer.valueOf(countryList[2]));
         }
       }
+    }
+    for (String continent : routeList) {
+      String cont = continentMap.get(continent);
+      int fuel = fuelMap.get(continent);
+      fuelPerContinent.put(cont, fuelPerContinent.getOrDefault(cont, 0) + fuel);
     }
   }
 }
