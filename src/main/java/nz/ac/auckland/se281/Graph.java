@@ -18,26 +18,26 @@ public class Graph {
   /**
    * Adds the node to the graph.
    *
-   * @param node adds the node to the graph
+   * @param node adds the node to the graph.
    */
   public void addNode(String node) {
     adjNodes.putIfAbsent(node, new ArrayList<>());
   }
 
   /**
-   * Adds the edge to the graph
+   * Adds the edge to the graph.
    *
-   * @param node1 adds the first node
-   * @param node2 adds the second node
+   * @param node1 adds the first node.
+   * @param node2 adds the second node.
    */
   public void addEdge(String node1, String node2) {
     adjNodes.get(node1).add(node2);
   }
 
   /**
-   * Can be used to remove a node
+   * Can be used to remove a node.
    *
-   * @param node the node to be removed
+   * @param node the node to be removed.
    */
   public void removeNode(String node) {
     adjNodes.remove(node);
@@ -48,6 +48,7 @@ public class Graph {
 
   @Override
   public String toString() {
+    // this method will return the country to a string.
     StringBuilder country = new StringBuilder();
     for (String n : adjNodes.keySet()) {
       country.append(n);
@@ -67,7 +68,7 @@ public class Graph {
   /**
    * This method will get the neighbours of the country that the user inputted.
    *
-   * @param userInput
+   * @param userInput is the input from the user.
    * @return returns a string of the neigbours around the node selected.
    */
   public String getNeighbour(String userInput) {
@@ -83,7 +84,7 @@ public class Graph {
   /**
    * This method returns true or false based on if the country the user has inputted exists or not.
    *
-   * @param userInput
+   * @param userInput is the input from the user.
    * @return returns TRUE if country exists, FALSE if not.
    */
   public boolean countryExist(String userInput) {
@@ -98,8 +99,8 @@ public class Graph {
   /**
    * This method will find the shortest path from one country to another.
    *
-   * @param start the country where the search will begin
-   * @param dest the country where the search will stop
+   * @param start the country where the search will begin.
+   * @param dest the country where the search will stop.
    * @return returns an arraylist of the countries, from start country to destination country.
    */
   public List<String> getPathBreadthFirstSearch(String start, String dest) {
@@ -110,7 +111,7 @@ public class Graph {
     parentMap.put(start, null);
     queue.add(start);
     visited.add(start);
-
+    // while the queue isn't empty, it will determine the path.
     while (!queue.isEmpty()) {
       String node = queue.poll();
       if (node.equals(dest)) {
@@ -121,6 +122,8 @@ public class Graph {
         Collections.reverse(path);
         return path;
       }
+      // if the visited arraylist doesn't contain the node, it will add to it and put it in the
+      // parent map.
       for (String n : adjNodes.get(node)) {
         if (!visited.contains(n)) {
           visited.add(n);
@@ -129,6 +132,7 @@ public class Graph {
         }
       }
     }
+    // returns the shortest path
     return new ArrayList<>();
   }
 }

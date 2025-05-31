@@ -96,21 +96,26 @@ public class MapEngine {
 
   /** this method is invoked when the user run the command route. */
   public void showRoute() {
+    // checks whether the source country exists.
     sourceExist = true;
     checkExist();
     sourceExist = false;
     sourceCountryEdited = checkerEdited;
+    // checks whether the destination country exists
     destinationExist = true;
     checkExist();
     destinationExist = false;
     destinationCountryEdited = checkerEdited;
 
+    // if the source country and the destination country are the same
     if (sourceCountryEdited.equals(destinationCountryEdited)) {
       MessageCli.NO_CROSSBORDER_TRAVEL.printMessage();
     } else {
+      // gets the shortest path using the breadth first search
       routeList = graph.getPathBreadthFirstSearch(sourceCountryEdited, destinationCountryEdited);
       MessageCli.ROUTE_INFO.printMessage(routeList.toString());
 
+      // gets the fuel and continent information
       findFuelAndContinentInfo();
       MessageCli.FUEL_CONTINENT_INFO.printMessage(maxFuel);
       MessageCli.CONTINENT_INFO.printMessage(continentsOrder.toString());
@@ -120,7 +125,7 @@ public class MapEngine {
 
   /**
    * this method is invoked when we are trying to find whether the start and/or destination
-   * countries exist
+   * countries exist.
    */
   public void checkExist() {
     if (sourceExist) {
@@ -144,7 +149,7 @@ public class MapEngine {
 
   /**
    * this method is invoked when we are trying to compute the fuel and continent info, and find the
-   * continent where most fuel is spent
+   * continent where most fuel is spent.
    */
   public void findFuelAndContinentInfo() {
     Set<String> continentCountry = new LinkedHashSet<>();
