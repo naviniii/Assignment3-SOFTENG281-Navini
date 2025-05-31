@@ -23,6 +23,8 @@ public class MapEngine {
   private boolean destinationExist = false;
   private List<String> routeList;
   private Integer fuelCost = 0;
+  private String maxFuel;
+  private String maxContinent = "";
 
   public MapEngine() {
     // add other code here if you want
@@ -110,7 +112,7 @@ public class MapEngine {
       MessageCli.ROUTE_INFO.printMessage(routeList.toString());
 
       continentInfo();
-      MessageCli.FUEL_CONTINENT_INFO.printMessage();
+      MessageCli.FUEL_CONTINENT_INFO.printMessage(maxFuel);
       MessageCli.CONTINENT_INFO.printMessage(continentsOrder.toString());
       MessageCli.FUEL_INFO.printMessage(Integer.toString(fuelCost));
     }
@@ -171,6 +173,17 @@ public class MapEngine {
 
       continentsOrder.add(sb.toString());
     }
-    // System.out.println(continentsOrder);
+    int max = 0;
+    for (String continent : continentCountry) {
+      if (fuelPerContinent.get(continent) > max) {
+        max = fuelPerContinent.get(continent);
+        maxContinent = continent;
+      }
+    }
+    StringBuilder sb = new StringBuilder(maxContinent);
+    sb.append(" (");
+    sb.append(max);
+    sb.append(")");
+    maxFuel = sb.toString();
   }
 }
