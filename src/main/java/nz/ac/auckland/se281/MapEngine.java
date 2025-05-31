@@ -1,15 +1,15 @@
 package nz.ac.auckland.se281;
 
+import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
-// import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 /** This class is the main entry point. */
 public class MapEngine {
-  // private ArrayList<Country> countryLists = new ArrayList<Country>();
+  private ArrayList<String> continentsOrder = new ArrayList<String>();
   private String userInput;
   private Graph graph = new Graph();
   private String countryName;
@@ -137,15 +137,15 @@ public class MapEngine {
   }
 
   public void continentInfo() {
-    Set<String> continentCountry = new HashSet();
+    Set<String> continentCountry = new LinkedHashSet<>();
     List<String> countries = Utils.readCountries();
-    Map<String, Integer> fuelPerContinent = new HashMap();
+    Map<String, Integer> fuelPerContinent = new HashMap<>();
     Map<String, String> continentMap = new HashMap<>();
     Map<String, Integer> fuelMap = new HashMap<>();
 
-    for (String route : routeList) {
-      continentCountry.add(route);
-    }
+    // for (String route : routeList) {
+    //   continentCountry.add(route);
+    // }
 
     for (String continent : routeList) {
       for (String count : countries) {
@@ -166,6 +166,11 @@ public class MapEngine {
       String cont = continentMap.get(continent);
       int fuel = fuelMap.get(continent);
       fuelPerContinent.put(cont, fuelPerContinent.getOrDefault(cont, 0) + fuel);
+      continentCountry.add(cont);
     }
+    for (String continent : continentCountry) {
+      continentsOrder.add(continent);
+    }
+    System.out.println(continentsOrder);
   }
 }
