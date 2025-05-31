@@ -108,16 +108,20 @@ public class MapEngine {
     if (sourceCountryEdited.equals(destinationCountryEdited)) {
       MessageCli.NO_CROSSBORDER_TRAVEL.printMessage();
     } else {
-      routeList = graph.getPathBFS(sourceCountryEdited, destinationCountryEdited);
+      routeList = graph.getPathBreadthFirstSearch(sourceCountryEdited, destinationCountryEdited);
       MessageCli.ROUTE_INFO.printMessage(routeList.toString());
 
-      continentInfo();
+      findFuelAndContinentInfo();
       MessageCli.FUEL_CONTINENT_INFO.printMessage(maxFuel);
       MessageCli.CONTINENT_INFO.printMessage(continentsOrder.toString());
       MessageCli.FUEL_INFO.printMessage(Integer.toString(fuelCost));
     }
   }
 
+  /**
+   * this method is invoked when we are trying to find whether the start and/or destination
+   * countries exist
+   */
   public void checkExist() {
     if (sourceExist) {
       MessageCli.INSERT_SOURCE.printMessage();
@@ -127,6 +131,7 @@ public class MapEngine {
     }
     String checker = Utils.scanner.nextLine();
     checkerEdited = Utils.capitalizeFirstLetterOfEachWord(checker);
+    // checking if the country exists or not
     try {
       if (!graph.countryExist(checkerEdited)) {
         throw new CountryNotExistException(checkerEdited);
@@ -137,7 +142,11 @@ public class MapEngine {
     }
   }
 
-  public void continentInfo() {
+  /**
+   * this method is invoked when we are trying to compute the fuel and continent info, and find the
+   * continent where most fuel is spent
+   */
+  public void findFuelAndContinentInfo() {
     Set<String> continentCountry = new LinkedHashSet<>();
     List<String> countries = Utils.readCountries();
     Map<String, Integer> fuelPerContinent = new HashMap<>();
@@ -147,12 +156,13 @@ public class MapEngine {
     for (String continent : routeList) {
       for (String count : countries) {
         String[] countryList = count.split(",");
-
+        // making sure the first and last countries aren't included in the fuel calculation.
         if (countryList[0].equals(routeList.get(0))
             || countryList[0].equals(routeList.get(routeList.size() - 1))) {
           continentMap.put(countryList[0], countryList[1]);
           fuelMap.put(countryList[0], 0);
         } else if (continent.equals(countryList[0])) {
+          // calculating the total fuel and putting the country and fuel on their respective maps
           fuelCost = fuelCost + Integer.valueOf(countryList[2]);
           continentMap.put(countryList[0], countryList[1]);
           fuelMap.put(countryList[0], Integer.valueOf(countryList[2]));
@@ -161,11 +171,14 @@ public class MapEngine {
     }
     for (String continent : routeList) {
       String cont = continentMap.get(continent);
+      // adding the fuel to the fuelPerContinent map, to calculate the fuel PER continent, instead
+      // of the total fuel
       int fuel = fuelMap.get(continent);
       fuelPerContinent.put(cont, fuelPerContinent.getOrDefault(cont, 0) + fuel);
       continentCountry.add(cont);
     }
     for (String continent : continentCountry) {
+      // putting it into a string builder, to make it into one string.
       StringBuilder sb = new StringBuilder(continent);
       sb.append(" (");
       sb.append(fuelPerContinent.get(continent));
@@ -173,6 +186,7 @@ public class MapEngine {
 
       continentsOrder.add(sb.toString());
     }
+    // finding the continent with the most fuel usage.
     int max = -1;
     for (String continent : continentCountry) {
       if (fuelPerContinent.get(continent) > max) {
@@ -180,6 +194,7 @@ public class MapEngine {
         maxContinent = continent;
       }
     }
+    // putting it into a string builder
     StringBuilder sb = new StringBuilder(maxContinent);
     sb.append(" (");
     sb.append(max);
