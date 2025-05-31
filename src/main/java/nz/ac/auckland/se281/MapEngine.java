@@ -142,10 +142,6 @@ public class MapEngine {
     Map<String, String> continentMap = new HashMap<>();
     Map<String, Integer> fuelMap = new HashMap<>();
 
-    // for (String route : routeList) {
-    //   continentCountry.add(route);
-    // }
-
     for (String continent : routeList) {
       for (String count : countries) {
         String[] countryList = count.split(",");
@@ -168,8 +164,13 @@ public class MapEngine {
       continentCountry.add(cont);
     }
     for (String continent : continentCountry) {
-      continentsOrder.add(continent + " (" + fuelPerContinent.get(continent) + ")");
+      StringBuilder sb = new StringBuilder(continent);
+      sb.append(" (");
+      sb.append(fuelPerContinent.get(continent));
+      sb.append(")");
+
+      continentsOrder.add(sb.toString());
     }
-    System.out.println(continentsOrder);
+    // System.out.println(continentsOrder);
   }
 }
